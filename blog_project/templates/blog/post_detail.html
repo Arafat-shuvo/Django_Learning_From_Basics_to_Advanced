@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} | Django Blog{% endblock %}
+
+{% block content %}
+<article class="card">
+  <h1>{{ post.title }} {% if not post.published %}<span class="badge">Draft</span>{% endif %}</h1>
+  <p class="meta">
+    By {{ post.author.username }}{% if post.category %} in {{ post.category }}{% endif %}
+    on {{ post.created_at|date:'M d, Y' }}
+  </p>
+  <div>{{ post.content|linebreaks }}</div>
+
+  {% if user == post.author %}
+    <p>
+      <a class="btn" href="{% url 'post_update' post.pk %}">Edit</a>
+      <a class="btn btn-danger" href="{% url 'post_delete' post.pk %}">Delete</a>
+    </p>
+  {% endif %}
+</article>
+<p><a href="{% url 'post_list' %}">&laquo; Back to all posts</a></p>
+{% endblock %}

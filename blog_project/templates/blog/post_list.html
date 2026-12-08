@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Posts | Django Blog{% endblock %}
+
+{% block content %}
+<h1>Latest Posts</h1>
+
+<form method="get" class="search">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search posts...">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+{% for post in post_list %}
+  <article class="card">
+    <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+    <p class="meta">
+      By {{ post.author.username }}{% if post.category %} in {{ post.category }}{% endif %}
+      on {{ post.created_at|date:'M d, Y' }}
+    </p>
+    <p>{{ post.content|truncatewords:30 }}</p>
+  </article>
+{% empty %}
+  <p>No posts found.</p>
+{% endfor %}
+
+{% if is_paginated %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">&laquo; Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}">Next &raquo;</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
